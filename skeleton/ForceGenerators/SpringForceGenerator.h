@@ -33,6 +33,7 @@ public:
 	Particle* getB() const { return m_b; }
 
 	float getRestLength() const { return m_restLength; }
+	void setK(float k) { m_k = k; }
 
 private:
 	Particle* m_a;

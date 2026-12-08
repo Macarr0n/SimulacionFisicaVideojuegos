@@ -52,6 +52,11 @@
     <ClInclude Include="Scenes\Game\GooScene.h" />
     <ClInclude Include="ForceGenerators\AnchoredSpringForceGenerator.h" />
     <ClInclude Include="Scenes\Game\Strand.h" />
+    <ClInclude Include="ForceGenerators\TimedForceGenerator.h" />
+    <ClInclude Include="ForceGenerators\RubberBandForceGenerator.h" />
+    <ClInclude Include="Scenes\P4\SpringsScene.h" />
+    <ClInclude Include="ForceGenerators\BuoyancyForceGenerator.h" />
+    <ClInclude Include="Scenes\P4\BuoyancyScene.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">

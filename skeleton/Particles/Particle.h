@@ -46,6 +46,11 @@ public:
 	void setPos(const Vector3D& pos) { m_pose.p = pos; }
 	void setVel(const Vector3D& vel) { m_vel = vel; }
 	void setAcc(const Vector3D& acc) { m_acc = acc; }
+	void setMass(float mass) { m_mass = mass; }
+	void setIntegrator(Integrator integrator) { m_integrator = integrator; }
+
+	// para dibujarla con otra forma: el render item lee la posición de aquí
+	const physx::PxTransform* getPose() const { return &m_pose; }
 
 private:
 	physx::PxTransform m_pose;	// el render item lee la posición de aquí

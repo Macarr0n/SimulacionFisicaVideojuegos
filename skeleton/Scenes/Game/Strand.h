@@ -3,17 +3,21 @@
 #include "RenderUtils.hpp"
 #include <cmath>
 
-// dibujo de una hebra: una fila de bolitas entre sus dos bolas
+// dibujo de una hebra: una fila de bolitas entre sus dos extremos
 // el color dice cómo trabaja el muelle: rojo si está estirado, azul si está comprimido
 class Strand
 {
 public:
-	explicit Strand(SpringForceGenerator* spring) : m_spring(spring) {
-		for (int i = 0; i < BEADS; i++) {
-			m_beadTr[i] = physx::PxTransform(physx::PxVec3(0.f, 0.f, 0.f));
-			m_beads[i] = new RenderItem(CreateShape(physx::PxSphereGeometry(0.3f)), &m_beadTr[i], Vector4(1.f, 1.f, 1.f, 1.f));
-		}
-		update();
+	// hebra entre dos bolas (un muelle normal)
+	explicit Strand(SpringForceGenerator* spring)
+		: m_a(spring->getA()), m_b(spring->getB()), m_restLength(spring->getRestLength()) {
+		createBeads();
+	}
+
+	// hebra entre un punto fijo y una bola (un muelle anclado)
+	Strand(Vector3D anchor, const Particle* p, float restLength)
+		: m_a(nullptr), m_b(p), m_anchor(anchor), m_restLength(restLength) {
+		createBeads();
 	}
 
 	~Strand() {
@@ -26,19 +30,21 @@ public:
 	Strand(const Strand&) = delete;
 	Strand& operator=(const Strand&) = delete;
 
-	// recoloca las bolitas entre las dos bolas y les pone el color según lo estirada que esté
+	// recoloca las bolitas entre los dos extremos y les pone el color según lo estirada que esté
 	void update() {
-		Vector3D a = m_spring->getA()->getPos();
-		Vector3D b = m_spring->getB()->getPos();
+		// si no hay primera bola, la hebra sale del punto fijo
+		Vector3D a = m_anchor;
+		if (m_a != nullptr) a = m_a->getPos();
+		Vector3D b = m_b->getPos();
 
 		for (int i = 0; i < BEADS; i++) {
-			float t = float(i + 1) / float(BEADS + 1);   // repartidas entre las dos bolas, sin tocarlas
+			float t = float(i + 1) / float(BEADS + 1);   // repartidas entre los dos extremos, sin tocarlos
 			m_beadTr[i].p = a + (b - a) * t;
 		}
 
 		// cuánto ha cambiado respecto a su longitud natural (0.1 = un 10 % más larga)
-		float restLength = m_spring->getRestLength();
-		float stretch = ((b - a).magnitude() - restLength) / restLength;
+		float stretch = 0.f;
+		if (m_restLength > 0.f) stretch = ((b - a).magnitude() - m_restLength) / m_restLength;
 
 		// con un 10 % ya sale el color del todo
 		float amount = std::fabs(stretch) * 10.f;
@@ -59,8 +65,19 @@ public:
 private:
 	static const int BEADS = 15;   // bolitas por hebra
 
-	SpringForceGenerator* m_spring;
+	const Particle* m_a;     // primera bola, o nullptr si la hebra sale de un punto fijo
+	const Particle* m_b;
+	Vector3D m_anchor;       // el punto fijo, si lo hay
+	float m_restLength;
 	physx::PxTransform m_beadTr[BEADS];
 	RenderItem* m_beads[BEADS];
 	Vector4 m_neutral = Vector4(0.9f, 0.9f, 0.85f, 1.f);   // color en reposo
+
+	void createBeads() {
+		for (int i = 0; i < BEADS; i++) {
+			m_beadTr[i] = physx::PxTransform(physx::PxVec3(0.f, 0.f, 0.f));
+			m_beads[i] = new RenderItem(CreateShape(physx::PxSphereGeometry(0.3f)), &m_beadTr[i], Vector4(1.f, 1.f, 1.f, 1.f));
+		}
+		update();
+	}
 };

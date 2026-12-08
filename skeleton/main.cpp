@@ -31,6 +31,8 @@
 #include "Scenes/P3/WhirlwindScene.h"
 #include "Scenes/P3/ExplosionScene.h"
 #include "Scenes/Game/GooScene.h"
+#include "Scenes/P4/SpringsScene.h"
+#include "Scenes/P4/BuoyancyScene.h"
 
 #include "Scenes/EmptyScene.h"
 
@@ -118,6 +120,8 @@ void initPhysics(bool interactive)
 	SceneManager::instance().registerScene<WhirlwindScene>("EscenaP3.3");
 	SceneManager::instance().registerScene<ExplosionScene>("EscenaP3.4");
 	SceneManager::instance().registerScene<GooScene>("Juego");
+	SceneManager::instance().registerScene<SpringsScene>("EscenaP4");
+	SceneManager::instance().registerScene<BuoyancyScene>("EscenaP4.2");
 
 	// Cargar la escena inicial
 	SceneManager::instance().changeScene("EscenaVacia");

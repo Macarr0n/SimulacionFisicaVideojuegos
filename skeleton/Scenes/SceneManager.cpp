@@ -96,6 +96,14 @@ void SceneManager::keyPress(unsigned char key, const physx::PxTransform& cameraT
         changeScene("Juego");
         return; // Consumimos el evento para que no interfiera con la escena
     }
+    if (key == '8') {
+        changeScene("EscenaP4");
+        return; // Consumimos el evento para que no interfiera con la escena
+    }
+    if (key == '9') {
+        changeScene("EscenaP4.2");
+        return; // Consumimos el evento para que no interfiera con la escena
+    }
 
 
     // Si no es una tecla de navegación global, se la pasamos a la escena activa
