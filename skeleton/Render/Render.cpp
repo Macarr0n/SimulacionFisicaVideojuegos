@@ -264,6 +264,8 @@ void setupDefaultRenderState()
 	glClearColor(0.3f, 0.4f, 0.5f, 1.0);
 	glEnable(GL_DEPTH_TEST);
 	glEnable(GL_COLOR_MATERIAL);
+	// las cajas se escalan con glScalef y eso estira las normales: sin esto las cajas finas salen blancas
+	glEnable(GL_NORMALIZE);
 	//glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 	//glBlendFunc(GL_ZERO, GL_SRC_COLOR);
 	//glEnable(GL_BLEND);
@@ -380,6 +382,49 @@ void renderActors(PxRigidActor** actors, const PxU32 numActors, bool shadows, co
 void finishRender()
 {
 	glutSwapBuffers();
+}
+
+void drawCrosshair()
+{
+	float width = float(glutGet(GLUT_WINDOW_WIDTH));
+	float height = float(glutGet(GLUT_WINDOW_HEIGHT));
+	float cx = width * 0.5f;
+	float cy = height * 0.5f;
+	float size = height / 50.f;   // largo de cada brazo, según el tamaño de la ventana
+	float gap = size * 0.35f;     // hueco en el centro para ver a qué apuntas
+
+	// dibujo en 2D en píxeles, encima de todo y sin luz
+	glMatrixMode(GL_PROJECTION);
+	glPushMatrix();
+	glLoadIdentity();
+	glOrtho(0, width, 0, height, -1, 1);
+	glMatrixMode(GL_MODELVIEW);
+	glPushMatrix();
+	glLoadIdentity();
+	glDisable(GL_LIGHTING);
+	glDisable(GL_DEPTH_TEST);
+
+	// primero el borde negro, más gordo, y encima la cruz blanca
+	float lineWidths[2] = { 5.f, 2.f };
+	float colors[2] = { 0.f, 1.f };
+	for (int i = 0; i < 2; i++) {
+		glLineWidth(lineWidths[i]);
+		glColor3f(colors[i], colors[i], colors[i]);
+		glBegin(GL_LINES);
+		glVertex2f(cx - size, cy); glVertex2f(cx - gap, cy);
+		glVertex2f(cx + gap, cy);  glVertex2f(cx + size, cy);
+		glVertex2f(cx, cy - size); glVertex2f(cx, cy - gap);
+		glVertex2f(cx, cy + gap);  glVertex2f(cx, cy + size);
+		glEnd();
+	}
+	glLineWidth(1.f);
+
+	glEnable(GL_DEPTH_TEST);
+	glEnable(GL_LIGHTING);
+	glPopMatrix();
+	glMatrixMode(GL_PROJECTION);
+	glPopMatrix();
+	glMatrixMode(GL_MODELVIEW);
 }
 
 void drawText(const std::string& text, int x, int y)

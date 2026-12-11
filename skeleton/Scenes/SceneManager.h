@@ -36,6 +36,16 @@ public:
     // Reenvía eventos de teclado a la escena actual.
     void keyPress(unsigned char key, const physx::PxTransform& cameraTransform);
 
+    // Reenvían el ratón (píxel de la ventana) a la escena actual. true si la escena lo ha usado.
+    bool mouseButton(int button, int state, int x, int y) {
+        if (m_currentScene) return m_currentScene->mouseButton(button, state, x, y);
+        return false;
+    }
+    bool mouseMove(int x, int y) {
+        if (m_currentScene) return m_currentScene->mouseMove(x, y);
+        return false;
+    }
+
     // Devuelve un puntero a la escena actual (no toma propiedad).
     [[nodiscard]] Scene* getCurrentScene() const { return m_currentScene.get(); }
 

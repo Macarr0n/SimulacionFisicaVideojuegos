@@ -268,6 +268,7 @@
     <ClCompile Include="Render\Camera.cpp" />
     <ClCompile Include="Render\Render.cpp" />
     <ClCompile Include="Scenes\SceneManager.cpp" />
+    <ClCompile Include="Audio\AudioPlayer.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ForceGenerators\BuoyancyForceGenerator.h" />
@@ -284,6 +285,10 @@
     <ClInclude Include="ForceGenerators\GravityForceGenerator.h" />
     <ClInclude Include="Scenes\Game\GooScene.h" />
     <ClInclude Include="Scenes\Game\Strand.h" />
+    <ClInclude Include="Scenes\Game\Walker.h" />
+    <ClInclude Include="Scenes\Game\GhostStrand.h" />
+    <ClInclude Include="Scenes\Game\Pipe.h" />
+    <ClInclude Include="Audio\AudioPlayer.h" />
     <ClInclude Include="Scenes\P0\VectorsScene.h" />
     <ClInclude Include="Scenes\P1\ProjectileScene.h" />
     <ClInclude Include="Scenes\P1\ParticleScene.h" />

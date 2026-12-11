@@ -210,6 +210,17 @@ void keyPress(unsigned char key, const PxTransform& camera)
 	SceneManager::instance().keyPress(key, camera);
 }
 
+// se lo pasa a la escena; si no lo usa, la cámara gira como siempre
+bool mouseButton(int button, int state, int x, int y)
+{
+	return SceneManager::instance().mouseButton(button, state, x, y);
+}
+
+bool mouseMove(int x, int y)
+{
+	return SceneManager::instance().mouseMove(x, y);
+}
+
 void onCollision(physx::PxActor* actor1, physx::PxActor* actor2)
 {
 	PX_UNUSED(actor1);

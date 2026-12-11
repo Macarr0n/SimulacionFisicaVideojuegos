@@ -62,6 +62,12 @@ public:
 double GetLastTime();
 Camera* GetCamera();
 
+// enciende o apaga el punto de mira del centro de la pantalla
+void SetCrosshairVisible(bool visible);
+
+// dirección (normalizada) del rayo que sale de la cámara y pasa por el píxel (x, y) de la ventana
+physx::PxVec3 GetMouseRay(int x, int y);
+
 physx::PxShape* CreateShape(const physx::PxGeometry& geo, const physx::PxMaterial* mat = nullptr);
 
 #endif

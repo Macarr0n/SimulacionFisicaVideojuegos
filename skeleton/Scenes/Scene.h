@@ -28,6 +28,10 @@ public:
     // Método opcional que puede ser sobrescrito por escenas que lo necesiten.
     virtual void keyPress(unsigned char key, const physx::PxTransform& cameraTransform) {}
 
+    // ratón en píxeles de la ventana; devuelven true si la escena lo usa (entonces la cámara no gira)
+    virtual bool mouseButton(int button, int state, int x, int y) { return false; }
+    virtual bool mouseMove(int x, int y) { return false; }
+
     // Devuelve el nombre identificador de la escena.
     [[nodiscard]] const std::string& getName() const { return m_name; }
 

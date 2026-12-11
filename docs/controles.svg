@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #e8e6e3; }
+      .title { font-size: 54px; font-weight: 700; }
+      .subtitle { font-size: 22px; fill: #a9b4bf; }
+      .h { font-size: 30px; font-weight: 700; fill: #ffd84d; }
+      .t { font-size: 22px; }
+      .s { font-size: 18px; fill: #a9b4bf; }
+      .k { font-size: 24px; font-weight: 700; fill: #1b1e22; text-anchor: middle; }
+      .kl { font-size: 20px; font-weight: 700; fill: #1b1e22; text-anchor: middle; }
+      .key { fill: #e8e6e3; stroke: #8a8f96; stroke-width: 2; }
+      .keyshadow { fill: #6b7077; }
+      .panel { fill: #2a3038; stroke: #3b434d; stroke-width: 2; }
+    </style>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d5568"/>
+      <stop offset="0.55" stop-color="#262c33"/>
+      <stop offset="1" stop-color="#1d2126"/>
+    </linearGradient>
+    <radialGradient id="ballYellow" cx="0.35" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#fff3a8"/><stop offset="1" stop-color="#e6b800"/>
+    </radialGradient>
+    <radialGradient id="ballGreen" cx="0.35" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#9dff9d"/><stop offset="1" stop-color="#22b33a"/>
+    </radialGradient>
+    <radialGradient id="ballRed" cx="0.35" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ff9a9a"/><stop offset="1" stop-color="#d42a2a"/>
+    </radialGradient>
+    <radialGradient id="ballPale" cx="0.35" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8d9299"/>
+    </radialGradient>
+    <radialGradient id="ballDark" cx="0.35" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#55585c"/><stop offset="1" stop-color="#101112"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+
+  <!-- título -->
+  <text x="60" y="92" class="title">Controles</text>
+  <text x="62" y="130" class="subtitle">Recoge las bolas que andan por las hebras y colócalas para hacer crecer la estructura</text>
+
+  <!-- decoración: dos bolas unidas por una hebra -->
+  <g transform="translate(1340,85)">
+    <line x1="0" y1="0" x2="150" y2="10" stroke="#7d8794" stroke-width="10" stroke-dasharray="2 12" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="30" fill="url(#ballDark)"/>
+    <circle cx="150" cy="10" r="30" fill="url(#ballDark)"/>
+    <circle cx="80" cy="5" r="22" fill="url(#ballPale)"/>
+  </g>
+
+  <!-- ============ PANEL 1: CÁMARA ============ -->
+  <rect x="40" y="170" width="740" height="330" rx="18" class="panel"/>
+  <text x="70" y="220" class="h">Cámara</text>
+
+  <!-- WASD -->
+  <g transform="translate(90,250)">
+    <rect x="66" y="4" width="60" height="60" rx="10" class="keyshadow"/><rect x="66" y="0" width="60" height="60" rx="10" class="key"/><text x="96" y="40" class="k">W</text>
+    <rect x="0" y="74" width="60" height="60" rx="10" class="keyshadow"/><rect x="0" y="70" width="60" height="60" rx="10" class="key"/><text x="30" y="110" class="k">A</text>
+    <rect x="66" y="74" width="60" height="60" rx="10" class="keyshadow"/><rect x="66" y="70" width="60" height="60" rx="10" class="key"/><text x="96" y="110" class="k">S</text>
+    <rect x="132" y="74" width="60" height="60" rx="10" class="keyshadow"/><rect x="132" y="70" width="60" height="60" rx="10" class="key"/><text x="162" y="110" class="k">D</text>
+  </g>
+  <text x="310" y="300" class="t">Moverse: delante, izquierda,</text>
+  <text x="310" y="330" class="t">atrás y derecha</text>
+
+  <!-- ratón -->
+  <g transform="translate(130,405)">
+    <rect x="0" y="0" width="56" height="80" rx="28" fill="#e8e6e3" stroke="#8a8f96" stroke-width="2"/>
+    <path d="M0,34 H56 M28,0 V34" stroke="#8a8f96" stroke-width="2" fill="none"/>
+    <path d="M2,32 V28 A26,26 0 0 1 28,2 V32 Z" fill="#ffd84d"/>
+    <path d="M-30,40 h-25 m0,0 l10,-8 m-10,8 l10,8 M86,40 h25 m0,0 l-10,-8 m10,8 l-10,8" stroke="#e8e6e3" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="310" y="435" class="t">Mantén el clic izquierdo y arrastra</text>
+  <text x="310" y="465" class="t">para girar la cámara</text>
+
+  <!-- ============ PANEL 2: COGER Y COLOCAR ============ -->
+  <rect x="820" y="170" width="740" height="330" rx="18" class="panel"/>
+  <text x="850" y="220" class="h">Coger y colocar bolas</text>
+
+  <!-- punto de mira + bola amarilla -->
+  <g transform="translate(905,290)">
+    <circle cx="0" cy="0" r="28" fill="url(#ballYellow)"/>
+    <path d="M-20,0 h12 M8,0 h12 M0,-20 v12 M0,8 v12" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-20,0 h12 M8,0 h12 M0,-20 v12 M0,8 v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="960" y="282" class="t">Apunta con el punto de mira a una bola que ande.</text>
+  <text x="960" y="310" class="s">Se pone amarilla si está a menos de 10 m</text>
+
+  <!-- espacio -->
+  <rect x="850" y="354" width="170" height="54" rx="10" class="keyshadow"/><rect x="850" y="350" width="170" height="54" rx="10" class="key"/><text x="935" y="385" class="kl">ESPACIO</text>
+  <text x="1045" y="372" class="t">Coger la bola apuntada</text>
+  <text x="1045" y="400" class="t">Llevándola: colocarla donde está la fantasma</text>
+
+  <!-- F y Q -->
+  <rect x="850" y="434" width="54" height="54" rx="10" class="keyshadow"/><rect x="850" y="430" width="54" height="54" rx="10" class="key"/><text x="877" y="466" class="k">F</text>
+  <text x="920" y="465" class="t">Fijar / soltar la bola</text>
+  <rect x="1190" y="434" width="54" height="54" rx="10" class="keyshadow"/><rect x="1190" y="430" width="54" height="54" rx="10" class="key"/><text x="1217" y="466" class="k">Q</text>
+  <text x="1260" y="465" class="t">Devolverla sin colocar</text>
+
+  <!-- ============ PANEL 3: AJUSTAR LA BOLA ============ -->
+  <rect x="40" y="530" width="740" height="250" rx="18" class="panel"/>
+  <text x="70" y="580" class="h">Afinar dónde va la bola</text>
+
+  <rect x="70" y="614" width="54" height="54" rx="10" class="keyshadow"/><rect x="70" y="610" width="54" height="54" rx="10" class="key"/><text x="97" y="647" class="k">+</text>
+  <rect x="134" y="614" width="54" height="54" rx="10" class="keyshadow"/><rect x="134" y="610" width="54" height="54" rx="10" class="key"/><text x="161" y="647" class="k">−</text>
+  <text x="215" y="632" class="t">Alejar / acercar la bola</text>
+  <text x="215" y="660" class="s">Sin fijar mueve el punto de mira; fijada, mueve la bola</text>
+
+  <g transform="translate(100,700)">
+    <rect x="0" y="0" width="40" height="58" rx="20" fill="#e8e6e3" stroke="#8a8f96" stroke-width="2"/>
+    <path d="M0,24 H40 M20,0 V24" stroke="#8a8f96" stroke-width="2" fill="none"/>
+    <path d="M2,22 V20 A18,18 0 0 1 20,2 V22 Z" fill="#ffd84d"/>
+  </g>
+  <circle cx="175" cy="722" r="20" fill="url(#ballGreen)"/>
+  <text x="215" y="722" class="t">Con la bola fijada: pínchala y arrástrala</text>
+  <text x="215" y="750" class="s">Se queda pegada al ratón y la cámara no gira</text>
+
+  <!-- ============ PANEL 4: COLORES ============ -->
+  <rect x="820" y="530" width="740" height="250" rx="18" class="panel"/>
+  <text x="850" y="580" class="h">Qué significa cada color</text>
+
+  <circle cx="875" cy="625" r="18" fill="url(#ballPale)"/><text x="905" y="633" class="t">Bola que anda: se puede coger</text>
+  <circle cx="875" cy="672" r="18" fill="url(#ballYellow)"/><text x="905" y="680" class="t">La que cogerías ahora</text>
+  <circle cx="875" cy="719" r="18" fill="url(#ballDark)"/><text x="905" y="727" class="t">Bola ya colocada</text>
+  <circle cx="1290" cy="625" r="18" fill="url(#ballGreen)"/><text x="1320" y="633" class="t">Se puede colocar</text>
+  <circle cx="1290" cy="672" r="18" fill="url(#ballRed)"/><text x="1320" y="680" class="t">No se puede colocar</text>
+  <text x="1275" y="727" class="s">Las hebras verdes enseñan</text>
+  <text x="1275" y="751" class="s">las uniones que tendrá</text>
+
+  <!-- ============ PANEL 5: OTROS ============ -->
+  <rect x="40" y="810" width="1520" height="130" rx="18" class="panel"/>
+  <text x="70" y="855" class="h">Otros</text>
+
+  <g transform="translate(70,875)">
+    <rect x="0" y="4" width="48" height="48" rx="9" class="keyshadow"/><rect x="0" y="0" width="48" height="48" rx="9" class="key"/><text x="24" y="33" class="kl">J</text>
+    <text x="62" y="32" class="t">Entrar al juego</text>
+    <rect x="250" y="4" width="48" height="48" rx="9" class="keyshadow"/><rect x="250" y="0" width="48" height="48" rx="9" class="key"/><text x="274" y="33" class="kl">R</text>
+    <text x="312" y="32" class="t">Reiniciar</text>
+    <rect x="450" y="4" width="48" height="48" rx="9" class="keyshadow"/><rect x="450" y="0" width="48" height="48" rx="9" class="key"/><text x="474" y="33" class="kl">H</text>
+    <text x="512" y="32" class="t">Viento on / off</text>
+    <rect x="700" y="4" width="48" height="48" rx="9" class="keyshadow"/><rect x="700" y="0" width="48" height="48" rx="9" class="key"/><text x="724" y="33" class="kl">E</text>
+    <text x="762" y="32" class="t">Explosión</text>
+    <rect x="920" y="4" width="48" height="48" rx="9" class="keyshadow"/><rect x="920" y="0" width="48" height="48" rx="9" class="key"/><text x="944" y="33" class="kl">V</text>
+    <text x="982" y="32" class="t">Escena vacía</text>
+    <rect x="1170" y="4" width="64" height="48" rx="9" class="keyshadow"/><rect x="1170" y="0" width="64" height="48" rx="9" class="key"/><text x="1202" y="33" class="kl">ESC</text>
+    <text x="1248" y="32" class="t">Salir del juego</text>
+  </g>
+
+  <text x="1560" y="980" class="s" text-anchor="end">Una bola nueva se une a las 4 más cercanas que tenga a menos de 3,5 m</text>
+</svg>

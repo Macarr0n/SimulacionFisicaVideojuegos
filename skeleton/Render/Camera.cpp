@@ -54,6 +54,12 @@ void Camera::handleMouse(int button, int state, int x, int y)
 	mMouseY = y;
 }
 
+void Camera::setView(const PxVec3& eye, const PxVec3& dir)
+{
+	mEye = eye;
+	mDir = dir.getNormalized();
+}
+
 bool Camera::handleKey(unsigned char key, int x, int y, float speed)
 {
 	PX_UNUSED(x);
@@ -83,12 +89,17 @@ void Camera::handleMotion(int x, int y)
 	int dx = mMouseX - x;
 	int dy = mMouseY - y;
 
+	const float degreesPerPixel = 0.25f;
+
 	PxVec3 viewY = mDir.cross(PxVec3(0,1,0)).getNormalized();
 
-	PxQuat qx(PxPi * dx / 180.0f, PxVec3(0,1,0));
+	PxQuat qx(PxPi * dx * degreesPerPixel / 180.0f, PxVec3(0,1,0));
 	mDir = qx.rotate(mDir);
-	PxQuat qy(PxPi * dy / 180.0f, viewY);
-	mDir = qy.rotate(mDir);
+	PxQuat qy(PxPi * dy * degreesPerPixel / 180.0f, viewY);
+	PxVec3 tilted = qy.rotate(mDir);
+
+	// no deja mirar del todo arriba o abajo: ahí la cámara se da la vuelta y viewY sale 0
+	if (PxAbs(tilted.y) < 0.95f) mDir = tilted;
 
 	mDir.normalize();
 

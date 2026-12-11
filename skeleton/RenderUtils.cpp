@@ -12,10 +12,14 @@ extern void initPhysics(bool interactive);
 extern void stepPhysics(bool interactive, double t);	
 extern void cleanupPhysics(bool interactive);
 extern void keyPress(unsigned char key, const PxTransform& camera);
+// en main.cpp: se lo pasan a la escena; true si lo ha usado
+extern bool mouseButton(int button, int state, int x, int y);
+extern bool mouseMove(int x, int y);
 extern PxPhysics* gPhysics;
 extern PxMaterial* gMaterial;
 
 std::vector<const RenderItem*> gRenderItems;
+bool gShowCrosshair = false;   // las escenas que lo necesitan lo encienden
 
 double PCFreq = 0.0;
 __int64 CounterStart = 0;
@@ -47,9 +51,12 @@ namespace
 {
 	Camera*	sCamera;
 
+// arrastrar el ratón: primero se le ofrece a la escena (para arrastrar la bola fijada del juego)
+// y, si no lo usa, gira la cámara como siempre
 void motionCallback(int x, int y)
 {
-	sCamera->handleMotion(x, y);
+	if (mouseMove(x, y)) sCamera->handleMouse(0, 0, x, y);   // la cámara solo apunta dónde está el ratón, sin girar
+	else sCamera->handleMotion(x, y);
 }
 
 void keyboardCallback(unsigned char key, int x, int y)
@@ -64,6 +71,7 @@ void keyboardCallback(unsigned char key, int x, int y)
 void mouseCallback(int button, int state, int x, int y)
 {
 	sCamera->handleMouse(button, state, x, y);
+	mouseButton(button, state, x, y);   // la escena mira si has pinchado en algo suyo
 }
 
 void idleCallback()
@@ -124,6 +132,9 @@ void renderCallback()
 	//	renderActors(&actors[0], static_cast<PxU32>(actors.size()), true, Vector4(1.0f, 0.0f, 0.0f, 1.0f));
 	//}
 
+	// el punto de mira va al final, encima de todo lo demás
+	if (gShowCrosshair) drawCrosshair();
+
 	finishRender();
 }
 
@@ -175,6 +186,30 @@ double GetLastTime()
 Camera* GetCamera()
 {
 	return sCamera;
+}
+
+void SetCrosshairVisible(bool visible)
+{
+	gShowCrosshair = visible;
+}
+
+// la misma cuenta que gluPerspective(60, ...) de startRender, pero al revés: del píxel a la dirección
+PxVec3 GetMouseRay(int x, int y)
+{
+	float width = static_cast<float>(glutGet(GLUT_WINDOW_WIDTH));
+	float height = static_cast<float>(glutGet(GLUT_WINDOW_HEIGHT));
+	if (width < 1.f || height < 1.f) return sCamera->getDir();
+
+	PxVec3 dir = sCamera->getDir();
+	PxVec3 right = dir.cross(PxVec3(0, 1, 0)).getNormalized();
+	PxVec3 up = right.cross(dir);
+
+	// el píxel pasado a -1..1 (en la pantalla la y crece hacia abajo)
+	float nx = 2.f * x / width - 1.f;
+	float ny = 1.f - 2.f * y / height;
+	float halfHeight = PxTan(PxPi / 6.f);   // mitad de 60 grados en vertical
+	float halfWidth = halfHeight * width / height;
+	return (dir + right * (nx * halfWidth) + up * (ny * halfHeight)).getNormalized();
 }
 
 PxShape* CreateShape(const PxGeometry& geo, const PxMaterial* mat)

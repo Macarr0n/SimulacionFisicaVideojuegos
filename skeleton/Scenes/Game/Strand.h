@@ -9,15 +9,16 @@ class Strand
 {
 public:
 	// hebra entre dos bolas (un muelle normal)
-	explicit Strand(SpringForceGenerator* spring)
+	// beadRadius: tamaño de las bolitas, más pequeñas si las hebras son cortas
+	explicit Strand(SpringForceGenerator* spring, float beadRadius = 0.3f)
 		: m_a(spring->getA()), m_b(spring->getB()), m_restLength(spring->getRestLength()) {
-		createBeads();
+		createBeads(beadRadius);
 	}
 
 	// hebra entre un punto fijo y una bola (un muelle anclado)
-	Strand(Vector3D anchor, const Particle* p, float restLength)
+	Strand(Vector3D anchor, const Particle* p, float restLength, float beadRadius = 0.3f)
 		: m_a(nullptr), m_b(p), m_anchor(anchor), m_restLength(restLength) {
-		createBeads();
+		createBeads(beadRadius);
 	}
 
 	~Strand() {
@@ -25,6 +26,9 @@ public:
 			m_beads[i]->release();
 		}
 	}
+
+	// color cuando no está ni estirada ni comprimida (de ahí sale hacia el rojo o el azul)
+	void setNeutralColor(const Vector4& color) { m_neutral = color; }
 
 	// el render item apunta a m_beadTr, así que no se puede copiar
 	Strand(const Strand&) = delete;
@@ -73,10 +77,10 @@ private:
 	RenderItem* m_beads[BEADS];
 	Vector4 m_neutral = Vector4(0.9f, 0.9f, 0.85f, 1.f);   // color en reposo
 
-	void createBeads() {
+	void createBeads(float beadRadius) {
 		for (int i = 0; i < BEADS; i++) {
 			m_beadTr[i] = physx::PxTransform(physx::PxVec3(0.f, 0.f, 0.f));
-			m_beads[i] = new RenderItem(CreateShape(physx::PxSphereGeometry(0.3f)), &m_beadTr[i], Vector4(1.f, 1.f, 1.f, 1.f));
+			m_beads[i] = new RenderItem(CreateShape(physx::PxSphereGeometry(beadRadius)), &m_beadTr[i], Vector4(1.f, 1.f, 1.f, 1.f));
 		}
 		update();
 	}

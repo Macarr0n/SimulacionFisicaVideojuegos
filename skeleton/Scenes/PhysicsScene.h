@@ -32,7 +32,7 @@ protected:
 	void addSystem(ParticleSystem* system) { m_systems.push_back(system); }
 	void addForce(ForceGenerator* force) { m_forces.push_back(force); }
 
-	// si un frame tarda mucho, lo divide en pasos de como mucho maxStep: con pasos grandes los muelles explotan
+	// si un frame tarda mucho, lo divide en pasos de como mucho maxStep, con pasos grandes los muelles explotan
 	void updateInSteps(double dt, double maxStep) {
 		if (dt > 0.25) dt = 0.25;   // por si la ventana se congela
 		while (dt > 0.0) {
